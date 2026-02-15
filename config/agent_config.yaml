@@ -1,0 +1,35 @@
+# Conversational AI Agent Configuration
+# ======================================
+
+# Agent ID from the ElevenLabs platform.
+# Override via --agent-id CLI flag or ELEVENLABS_AGENT_ID env var.
+agent_id: null
+
+# Whether the agent requires signed-URL authentication.
+# Set to true for production agents with access controls.
+requires_auth: false
+
+# Audio settings
+audio:
+  # Sample rate in Hz (must be 16000 for ElevenLabs ConvAI)
+  sample_rate: 16000
+  # Audio format: 16-bit PCM mono
+  format: pcm_s16le
+  channels: 1
+
+# Session overrides (optional)
+# These are passed as ConversationInitiationData to the session.
+session:
+  # Extra body to pass to the custom LLM (if applicable)
+  extra_body: {}
+  # Override conversation config (e.g., TTS voice, LLM model)
+  conversation_config_override: {}
+  # Dynamic variables injected into the agent's prompt
+  dynamic_variables: {}
+
+# Callbacks to enable (for logging/debugging)
+callbacks:
+  agent_response: true
+  user_transcript: true
+  latency_measurement: false
+  agent_response_correction: false
